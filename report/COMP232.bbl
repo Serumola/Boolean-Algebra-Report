@@ -1,0 +1,44 @@
+\begin{thebibliography}{1}
+
+\bibitem{caltech}
+{California Institute of Technology}.
+\newblock Ee/cs 10a homework \#1: Craps game circuit design, 2026.
+\newblock Course Materials.
+
+\bibitem{geeks}
+{GeeksforGeeks}.
+\newblock Minimization of boolean functions, 2022.
+\newblock GeeksforGeeks Computer Science Portal.
+
+\bibitem{georgia}
+{Georgia Institute of Technology}.
+\newblock Ece 2020 digital design: Karnaugh maps, 2025.
+\newblock Course Materials.
+
+\bibitem{iit}
+{IIT Kharagpur}.
+\newblock Virtual labs: Karnaugh map theory.
+\newblock National Mission on Education through ICT.
+
+\bibitem{mano}
+M.~M. Mano and M.~D. Ciletti.
+\newblock {\em Digital Design}.
+\newblock Pearson Education, 6 edition, 2018.
+
+\bibitem{morris}
+Mano~M. Morris and Michael~D. Ciletti.
+\newblock {\em Digital Design}.
+\newblock Pearson Prentice Hall, Upper Saddle River, 2007.
+
+\bibitem{rosen}
+Kenneth~H. Rosen.
+\newblock {\em Discrete Mathematics and Its Applications}.
+\newblock McGraw-Hill, 7 edition, 2011.
+
+\bibitem{stone}
+M.~H. Stone.
+\newblock The theory of representation for boolean algebras.
+\newblock {\em Transactions of the American Mathematical Society},
+  40(1):37--111, 1936.
+
+\end{thebibliography}

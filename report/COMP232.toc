@@ -1,0 +1,42 @@
+\contentsline {chapter}{\numberline {1}Introduction to Boolean Algebra}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{3}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Definition}{3}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Boolean Variables}{3}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}Boolean Functions}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Truth Table}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Evaluating Boolean Functions}{4}{subsection.1.2.2}%
+\contentsline {subsubsection}{Step-by-Step Evaluation}{4}{section*.2}%
+\contentsline {subsection}{\numberline {1.2.3}Number of Boolean Functions}{4}{subsection.1.2.3}%
+\contentsline {subsubsection}{Step-by-Step Procedure}{4}{section*.3}%
+\contentsline {chapter}{\numberline {2}Representing Boolean Functions}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Sum of Products (SOP)}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Product of Sums (POS)}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Minterms and Maxterms}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Canonical Forms}{6}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Canonical Forms Example}{6}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}Boolean Equivalence}{7}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Logic Gates}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Definitions of Logic Gates}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Logic Gates with Symbols and Truth Tables}{8}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}AND Gate}{8}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}OR Gate}{9}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}NOT Gate}{9}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Boolean Algebra Expressions in Regards to Circuit Design}{9}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Circuit Design Using Boolean Algebra Expressions Examples}{10}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Example 1: Alarm System}{10}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Example 2: Majority Circuit}{10}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Example 3: Half Adder}{10}{subsection.3.4.3}%
+\contentsline {chapter}{\numberline {4}Minimization Of Circuits}{11}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{11}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Mathematical Foundation of Boolean Functions}{11}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Simplifying Boolean Expressions}{11}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Example: Algebraic Simplification}{12}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}Boolean Algebra Laws}{12}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Karnaugh Maps (K-Maps)}{12}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Example 1: Three-Variable K-Map}{13}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Example 2: Four-Variable K-Map with Don't Cares}{13}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Why Grouping Works}{14}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Circuit Optimization}{14}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Reducing the Number of Gates: A Practical Example}{14}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Conclusion}{16}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Applications and Conclusion}{16}{section.5.1}%

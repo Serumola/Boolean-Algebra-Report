@@ -1,0 +1,1134 @@
+\documentclass[11pt]{beamer}
+\usetheme{Warsaw}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+\usepackage{float}
+\usepackage{circuitikz}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{array}
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}
+{
+    \vspace{0.2cm}
+    \insertframetitle
+    \vspace{0.2cm}
+    \hrule
+}
+
+\setlength{\parskip}{0.3cm}
+
+\setbeamerfont{title}{size=\Huge,series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+
+\setbeamercolor{structure}{fg=blue!70!black}
+\setbeamercolor{frametitle}{fg=black,bg=gray!10}
+
+\AtBeginSection[]
+{
+\begin{frame}
+    \centering
+    \Huge \insertsection
+\end{frame}
+}
+
+\title{BOOLEAN ALGEBRA}
+\author{Thuto Siele \and
+Onneile Kgwatalala \and
+Keitumetse Mahempe \and
+Winonah Monare \and
+Pako Serumola \and
+Kago Basinyi \and
+Mooketsi Mooitseela \and
+Kaone Kwarare
+}
+\date{March 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Outline}
+\tableofcontents
+\end{frame}
+
+\section{Introduction to Boolean Algebra}
+
+\begin{frame}{Boolean Algebra}
+\textbf{Definition}
+    
+Boolean algebra is a mathematical system that at its simplest form it manipulates variables that possess only one of two possible values being 0(false) and 1(true).
+
+\vspace{0.5 cm} 
+The potential of this concept is maximized in:
+\begin{itemize}
+\item Logic circuits
+\item Algorithms in Computer Science
+\item Data flow 
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Boolean variables}
+What are Boolean variables??
+
+A boolean variable is a variable that can only take 1(true) or 0(false).
+
+They are basic data types which are used to represent logical values
+\end{frame}  
+
+\begin{frame}{Boolean functions}
+A boolean function is simply an expression that is formed using two things being Boolean variables and logical operations ( e.g. AND,NOT,OR), for example:
+
+\vspace{0.99cm}
+
+\begin{center}
+    $F ( X , Y) = X + Y$
+\end{center} 
+\end{frame} 
+
+\begin{frame}{Truth Table}
+It is a table that shows all the possible truth values of a statement.
+
+The truth table for the example on the previous page  is:
+
+\begin{center}
+\begin{tabular}{c c c}
+\textbf{A} & \textbf{B} & \textbf{F(A,B)} \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 1 \\
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Evaluating boolean functions}
+Evaluating boolean functions is essentially about substituting specific values into a given function, applying logical operations and finally getting to an output ( 0 or 1 )
+
+\vspace{0.42cm}
+There are two most common/efficient ways of evaluating a boolean function being;
+\begin{itemize}
+\item The truth table ( as shown above)
+\item Step-by-step evaluation
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step-by-step evaluation}
+Q. For a function $F(X,Y,Z)=(X+Y).Z$ , evaluate when A=1,B=0,C=1 
+
+Step 1: Substitute the given values into the boolean function:
+\begin{center}
+    $F = ( 1 + 0 ) . 1$
+\end{center}
+Step 2: Solve inside the brackets first (BODMAS applied):
+\begin{center}
+    $1 + 0 = 1$
+\end{center}
+Step 3: Finish the remaining part;
+\begin{center}
+    $1 . 1 = 1$
+\end{center}
+Therefore:
+\begin{center}
+    $F = 1$
+\end{center}
+\end{frame}
+
+\begin{frame}{Number of Boolean Functions}
+``How many different Boolean functions can exist for a given number of variables'' is the fundamental question that led to the concept of number of boolean functions.
+
+\vspace{0.36cm}
+
+Step-by-step procedure on calculating number of boolean functions 
+
+1) Count the number of input combinations
+Since each variable has 2 possible values ( 1 or 0), then the formula for calculating the total input combinations for n variables is :
+
+\begin{center}
+     $2^n$  
+\end{center}
+2)  Total number of functions
+To calculate the total number of combinations, we consider than since there are 2 choices for each row, and there are $2^n$ rows, then:
+\begin{center}
+    number of boolean functions = $2^{2^n}$
+\end{center}
+\end{frame}
+
+\section{Representing Boolean Functions}
+
+\begin{frame}{Methods of Representation}
+\begin{itemize}
+    \item Sum of Products (SOP)
+    \item Product of Sums (POS)
+    \item Minterms and Maxterms
+    \item Canonical Forms
+    \item Boolean Expressions and Equivalence
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Methods of Representation}
+\begin{itemize}
+    \item Sum of Products(SOP)
+\end{itemize}
+
+A Sum of Products is:
+
+A sum (OR) of multiple product (AND) terms
+For example,
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & F \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+\caption{Truth Table}
+\end{table}
+
+for the truth table above of the XOR gate, the formula is 
+\begin{center}
+    $F=A'B+AB'$
+\end{center}
+\end{frame}
+
+\begin{frame}{Methods of Representation}
+\begin{itemize}
+    \item Product of sums(POS)
+\end{itemize}
+    
+A product(AND) of sum(OR) terms
+
+General form
+\begin{center}
+$F=(A+B')(A'+B)$,  
+\end{center}
+for the truth table below
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & F \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+\caption{Truth Table}
+\end{table}
+\end{frame}
+
+\begin{frame}{Methods of representation}
+\begin{itemize}
+    \item Minterms and Maxterms
+\end{itemize}
+
+A minterm(SOP) is a product(AND) term that represents a row where the output=1
+
+How to form a minterm
+
+For each variable:
+
+Use normal form if value = 1
+
+Use complement (') if value = 0
+
+If a function is 1 when:
+
+\vspace{0.3cm}
+
+\begin{center}
+    A=0, B=1
+\end{center}
+
+\vspace{0.23cm}
+
+\begin{center}
+    A=1, B=0
+\end{center}
+
+then 
+
+\begin{center}
+    $F(A,B)=A'B+AB'$
+\end{center}
+\end{frame}
+
+\begin{frame}{Methods of representation}
+\begin{itemize}
+    \item Minterms and Maxterms
+\end{itemize}
+
+A maxterm (POS) is a sum(OR combination) that represents exactly one row that equates to 0
+
+If a function is 0 when:
+
+\begin{center}
+    A=0, B=1
+\end{center}
+
+\vspace{0.3cm}
+
+  \begin{center}
+    A=1, B=0
+  \end{center}
+    
+then 
+\begin{center}
+    $F(A,B)=(A+B')(A'+B)$
+\end{center}
+\end{frame}
+    
+\begin{frame}{Methods of representation}
+\begin{itemize}
+    \item Canonical forms
+\end{itemize}
+\vspace{0.35cm}
+    
+In Boolean algebra, canonical forms are standard ways of writing a Boolean function so that it is unique and systematic, and they are built directly from minterms and maxterms.
+
+\vspace{0.3cm}
+
+Built using minterms
+
+\vspace{0.3cm}
+
+\textbf{Idea:} Write the function as a sum (OR) of minterms where the output is 1
+
+\vspace{0.4cm}
+
+\textbf{Truth Table:}
+
+\begin{center}
+\begin{tabular}{c c c}
+A & B & F \\
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\end{frame}
+
+\begin{frame}{Methods of representation}
+Output is 1 at: \\
+$(0,1) \rightarrow A'B$ \\
+$(1,0) \rightarrow AB'$
+
+\vspace{0.3cm}
+
+\[
+F(A,B) = A'B + AB'
+\]
+
+\[
+F = \Sigma(1,2)
+\]
+\end{frame}
+
+\begin{frame}{Methods of representation}
+Built using maxterms
+
+\vspace{0.3cm}
+
+\textbf{Idea:} Write the function as a product (AND) of maxterms where the output is 0
+
+\vspace{0.4cm}
+
+\textbf{Same example}
+
+\vspace{0.3cm}
+
+Output is 0 at: \\
+$(0,0) \rightarrow A + B$ \\
+$(1,1) \rightarrow A' + B'$
+
+\vspace{0.3cm}
+
+\[
+F(A,B) = (A + B)(A' + B')
+\]
+
+\[
+F = \Pi(0,3)
+\]
+\end{frame}
+
+\begin{frame}{Boolean Expressions}
+\textbf{Boolean Expression:} \\
+A combination of variables and logical operators:
+AND ($\cdot$), OR ($+$), NOT ($'$)
+
+\vspace{0.3cm}
+
+\textbf{Example:}
+\[
+F = A'B + AB'
+\]
+
+\vspace{0.4cm}
+
+\textbf{Common Laws:}
+\begin{itemize}
+    \item $A + 0 = A$
+    \item $A \cdot 1 = A$
+    \item $A + A' = 1$
+    \item $A \cdot A' = 0$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Boolean Equivalence}
+\textbf{Equivalence:} \\
+Two expressions are equivalent if they produce the same output for all inputs
+
+\vspace{0.4cm}
+
+\textbf{Example:}
+\[
+A + 0 = A
+\]
+
+\vspace{0.3cm}
+
+\textbf{Verification (Truth Table):}
+
+\begin{center}
+\begin{tabular}{c c}
+A & A + 0 \\
+\hline
+0 & 0 \\
+1 & 1 \\
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+Since both columns are the same $\Rightarrow$ expressions are equivalent
+\end{frame}
+
+\section{Minimization of Circuits}
+
+\begin{frame}{Circuit Simplification}
+\begin{itemize}
+    \item Simplifying Boolean Expressions
+    \item Boolean Algebra Laws
+    \item Karnaugh Maps (K-maps)
+    \item Circuit Optimization
+    \item Reducing the Number of Gates
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Boolean expressions can be made simpler using rules (laws).
+
+We try to:
+\begin{itemize}
+\item Reduce the number of terms
+\item Make the expression easier to understand
+\end{itemize}
+
+This is called \textbf{simplification}.
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Given:
+\[
+F = A'B'C + A'BC + AB'C'
+\]
+
+Step 1: Factor common terms
+\[
+F = A'C(B' + B) + AB'C'
+\]
+
+Step 2: Use rule: $B' + B = 1$
+\[
+F = A'C(1) + AB'C'
+\]
+
+Step 3: Simplify
+\[
+F = A'C + AB'C'
+\]
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Why do we simplify ??
+
+\begin{itemize}
+\item Makes circuits smaller
+\item Uses fewer gates
+\item Easier to understand
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Boolean laws 
+
+\vspace{0.35cm}
+
+Some important rules:
+
+\begin{itemize}
+\item Identity: \quad $A + 0 = A$, \quad $A \cdot 1 = A$
+\item Null: \quad $A + 1 = 1$, \quad $A \cdot 0 = 0$
+\item Complement: \quad $A + A' = 1$, \quad $A \cdot A' = 0$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+More laws
+
+\begin{itemize}
+\item Idempotent: \quad $A + A = A$, \quad $A \cdot A = A$
+\item Commutative: \quad $A + B = B + A$
+\item \quad \quad \quad \quad $AB = BA$
+\item Associative: \quad $(A + B) + C = A + (B + C)$
+\item \quad \quad \quad \quad $(AB)C = A(BC)$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Special laws
+
+\begin{itemize}
+\item Distributive: \quad $A(B + C) = AB + AC$
+\item Absorption: \quad $A + AB = A$
+\item De Morgan:
+\[
+(AB)' = A' + B'
+\]
+\[
+(A + B)' = A'B'
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Karnaugh Maps (K-Maps)
+
+K-Maps help us simplify Boolean expressions \textbf{visually}.
+
+Instead of doing lots of algebra:
+\begin{itemize}
+\item We draw a grid
+\item Fill in 1s
+\item Group them
+\end{itemize}
+
+This makes simplification easier!
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+K-maps Idea
+\begin{itemize}
+\item Each box = a value from the truth table
+\item Boxes next to each other differ by \textbf{one variable}
+\item We look for patterns (groups of 1s)
+\end{itemize}
+
+\textbf{Goal:} Make the expression as simple as possible
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+K-map Rules
+\begin{itemize}
+\item Group 1s in sizes: 1, 2, 4, 8...
+\item Make groups as \textbf{big as possible}
+\item Every 1 must be in a group
+\item Groups can overlap
+\item Edges can wrap around!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+Example 1 (3 Variables)
+
+Given:
+\[
+F(A,B,C) = \Sigma m(0,1,4,5)
+\]
+
+Step 1: Draw the K-map and place 1s
+
+\begin{center}
+\begin{tabular}{c|cccc}
+ & 00 & 01 & 11 & 10 \\
+\hline
+0 & 1 & 1 & 0 & 0 \\
+1 & 1 & 1 & 0 & 0 \\
+\end{tabular}
+
+\vspace{5pt}
+{\small Rows: C \quad Columns: AB}
+\end{center}
+\end{frame}
+
+\begin{frame}{Circuit simplification}
+\begin{itemize}
+\item We group the four 1s together
+\item The group wraps around the edges
+\item Bigger group = simpler answer
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{c|cccc}
+ & 00 & 01 & 11 & 10 \\
+\hline
+0 & \fbox{1} & \fbox{1} & 0 & 0 \\
+1 & \fbox{1} & \fbox{1} & 0 & 0 \\
+\end{tabular}
+
+\vspace{5pt}
+{\small One group of 4 (wrap-around)}
+\end{center}
+\end{frame}
+
+\begin{frame}{Final Answer}
+After grouping:
+\begin{itemize}
+\item Some variables cancel out
+\item Only one variable is left
+\end{itemize}
+
+\[
+F = B'
+\]
+
+\textbf{Very simple!}
+\end{frame}
+
+\begin{frame}{Example 2 (4 Variables)}
+Given:
+\[
+F(A,B,C,D) = \Sigma m(1,3,6,7) + d(4,9,11)
+\]
+
+\textbf{d = don't care}
+\begin{itemize}
+\item Can be 0 or 1
+\item Helps us make bigger groups
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 1: Fill K-Map}
+\begin{itemize}
+\item Put 1s for minterms
+\item Put X for don't cares
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{c|cccc}
+ & 00 & 01 & 11 & 10 \\
+\hline
+00 & 0 & 1 & 1 & 0 \\
+01 & X & 0 & 0 & 1 \\
+11 & 0 & 0 & 0 & 0 \\
+10 & 0 & X & X & 0 \\
+\end{tabular}
+
+\vspace{5pt}
+{\small Rows: CD \quad Columns: AB}
+\end{center}
+\end{frame}
+
+\begin{frame}{Step 2: Grouping}
+\begin{itemize}
+\item Group 1: uses Xs to make a bigger group
+\item Group 2: small pair
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{c|cccc}
+ & 00 & 01 & 11 & 10 \\
+\hline
+00 & 0 & \fbox{1} & \fbox{1} & 0 \\
+01 & X & 0 & 0 & \fbox{1} \\
+11 & 0 & 0 & 0 & 0 \\
+10 & 0 & \fbox{X} & \fbox{X} & 0 \\
+\end{tabular}
+
+\vspace{5pt}
+{\small Groups use X (don't care) to get bigger groups}
+\end{center}
+\end{frame}
+
+\begin{frame}{Final Answer}
+\[
+F = B'D + A'BC
+\]
+
+\begin{itemize}
+\item Bigger groups = fewer variables
+\item Don't cares help simplify more
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why Grouping Works}
+\begin{itemize}
+\item Adjacent boxes differ by one variable
+\item That variable cancels out
+\end{itemize}
+
+Example:
+\[
+A + A' = 1
+\]
+
+\begin{itemize}
+\item So we remove that variable
+\item Bigger groups remove more variables!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit Optimization}
+Goal:
+\begin{itemize}
+\item Use fewer gates
+\item Make circuits simpler
+\end{itemize}
+
+When we simplify Boolean expressions:
+\begin{itemize}
+\item Fewer terms $\to$ fewer AND gates
+\item Fewer variables $\to$ simpler circuit
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Before vs After}
+\begin{itemize}
+\item Big expression $\to$ many gates
+\item Simple expression $\to$ fewer gates
+\end{itemize}
+
+\textbf{Idea:} Simplify first, then build circuit
+\end{frame}
+
+\begin{frame}{Dice Game Example}
+We want:
+\begin{itemize}
+\item Output = 1 when sum = 7 or 11
+\end{itemize}
+
+Binary:
+\[
+7 = 0111 \quad 11 = 1011
+\]
+
+So:
+\begin{itemize}
+\item W = 1 for these only
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Unsimplified Expression}
+\[
+W = D3'D2'D1D0 + D3D2'D1D0
+\]
+
+\begin{itemize}
+\item Two long terms
+\item Needs more gates
+\end{itemize}
+\end{frame}
+
+\begin{frame}{K-Map Grouping}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|cccc}
+ & 00 & 01 & 11 & 10 \\
+\hline
+00 & 0 & 0 & 0 & 0 \\
+01 & 0 & 0 & \fbox{1} & 0 \\
+11 & 0 & 0 & 0 & 0 \\
+10 & 0 & 0 & \fbox{1} & 0 \\
+\end{tabular}
+
+\vspace{5pt}
+{\small Pair group (7 and 11)}
+\end{center}
+\end{frame}
+
+\begin{frame}{Simplified Expression}
+From grouping:
+\[
+W = D1D0 (D2'D3' + D3D2')
+\]
+
+Even simpler:
+\[
+W = D1D0 (D2 \oplus D3)'
+\]
+
+\begin{itemize}
+\item Fewer terms
+\item Cleaner circuit
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Final Idea}
+\begin{itemize}
+\item Simplify to fewer gates
+\item K-map helps us see patterns
+\item Always try to reduce first!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Circuit Comparison}
+\textbf{Before vs After Simplification}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Original} & \textbf{Optimized} \\
+\hline
+AND Gates & 2 (4-input) & 1 (2-input) \\
+\hline
+OR Gates & 1 (2-input) & 0 \\
+\hline
+XOR/XNOR & 0 & 1 (2-input) \\
+\hline
+Total Inputs & 10 & 4 \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Why This Matters}
+After simplification:
+\begin{itemize}
+\item Fewer components
+\item Less power used
+\item Smaller circuit size
+\end{itemize}
+
+\textbf{Better and more efficient!}
+\end{frame}
+
+\begin{frame}{Where Is This Used?}
+\textbf{1. Computer Systems}
+\begin{itemize}
+\item Used in processors (CPU)
+\item Helps make them faster and efficient
+\end{itemize}
+
+\textbf{2. Embedded Systems}
+\begin{itemize}
+\item Phones, cars, medical devices
+\item Saves battery and space
+\end{itemize}
+\end{frame}
+
+\begin{frame}{More Applications}
+\textbf{3. FPGA Design}
+\begin{itemize}
+\item Limited resources
+\item Need simple circuits to fit more logic
+\end{itemize}
+
+\textbf{4. VLSI Design}
+\begin{itemize}
+\item Millions/billions of gates
+\item Fewer gates = lower cost and faster speed
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+\item Simplification makes circuits better
+\item K-maps help us do this easily
+\item Always try to reduce before building!
+\end{itemize}
+\end{frame}
+
+\section{Logic Gates}
+
+\begin{frame}{ Logic Gates}
+\begin{itemize}
+    \item AND, OR, NOT
+    \item NAND, NOR, XOR, XNOR
+    \item Logic Circuits
+    \item Circuit Design using Boolean Expressions
+\end{itemize}
+\end{frame}
+
+\begin{frame}{ Logic Gates}
+Concept of digital circuits and Boolean algebra.
+\begin{itemize}
+\item Digital circuits use only two values: 0 and 1
+\item This is called \textbf{binary}
+\item Boolean algebra helps us design these circuits
+\item Used in computers and electronic devices to control inputs and outputs
+\end{itemize}
+\end{frame}
+
+\begin{frame}{ Logic Gates}
+ What logic gates are and why they are important.
+\begin{itemize}
+\item Logic gates are the building blocks of circuits
+\item They perform Boolean operations
+\item Used in real systems like alarms and processors
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Logic Gates}
+The AND gate and  when it outputs 1.
+\begin{itemize}
+\item AND Gate: Output is 1 only if \textbf{all inputs are 1}
+\end{itemize}
+\[
+A \cdot B = 1 \quad \text{only when } A=1, B=1
+\]
+
+\subsection*{1.2.1 \quad AND Gate}
+
+Boolean expression: $Y = A \cdot B$
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & Y \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture} [scale=0.4]
+    
+    \draw (-1,0.5) node[left] {A} -- (0,0.5);
+    \draw (-1,-0.5) node[left] {B} -- (0,-0.5);
+    
+    \draw (0,1) -- (1,1) arc (90:-90:1) -- (0,-1) -- cycle;
+    
+    \draw (2,0) -- (3,0) node[right] {Y};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{ Logic Gates}
+The OR gate and when it outputs 1.
+\begin{itemize}
+\item OR Gate: Output is 1 if \textbf{at least one input is 1}
+\end{itemize}
+\[
+A + B = 1 \quad \text{if any input is 1}
+\]
+
+\subsection*{1.2.2 \quad OR Gate}
+
+Boolean expression: $Y = A + B$
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & Y \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+    % Inputs
+    \draw (-1,0.5) node[left] {A} -- (0,0.5);
+    \draw (-1,-0.5) node[left] {B} -- (0,-0.5);
+    
+    \draw (0,-1) .. controls (0.5,-0.5) and (0.5,0.5) .. (0,1);
+    \draw (0,1) .. controls (1.2,1) and (1.8,0.5) .. (2,0);
+    \draw (2,0) .. controls (1.8,-0.5) and (1.2,-1) .. (0,-1);
+    
+    \draw (2,0) -- (3,0) node[right] {Y};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{ Logic Gates}
+The NOT gate and how it reverses inputs.
+\begin{itemize}
+\item NOT Gate: Reverses the input
+\item 1 becomes 0, and 0 becomes 1
+\end{itemize}
+\[
+A' = \text{NOT } A
+\]
+
+\subsection*{1.2.3 \quad NOT Gate}
+
+Boolean expression: $Y = \overline{A}$
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+A & Y \\
+\hline
+0 & 1 \\
+1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+    \draw (-1,0) node[left] {A} -- (0,0);
+    
+    \draw (0,-1) -- (0,1) -- (2,0) -- cycle;
+    
+    \draw (2.2,0) circle (0.2);
+    
+    \draw (2.4,0) -- (3.2,0) node[right] {Y};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{ Logic Gates}
+ NAND, XOR, and XNOR gates.
+\begin{itemize}
+\item NAND: Opposite of AND
+\item XOR: Output is 1 when inputs are different
+\item XNOR: Output is 1 when inputs are the same
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Logic Gates: NAND, XOR, XNOR}
+\small
+
+\begin{columns}
+% ---------------- NAND ----------------
+\column{0.33\textwidth}
+\textbf{NAND}\\
+$Y = \overline{A \cdot B}$
+
+\vspace{0.2cm}
+
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & Y \\
+\hline
+0 & 0 & 1 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{tikzpicture}[scale=0.4]
+\draw (-1,0.5) -- (0,0.5);
+\draw (-1,-0.5) -- (0,-0.5);
+\draw (0,1) -- (1,1) arc (90:-90:1) -- (0,-1) -- cycle;
+\draw (2.2,0) circle (0.2);
+\draw (2.4,0) -- (3.2,0);
+\end{tikzpicture}
+
+% ---------------- XOR ----------------
+\column{0.33\textwidth}
+\textbf{XOR}\\
+$Y = A \oplus B$
+
+\vspace{0.2cm}
+
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & Y \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+\hline
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{tikzpicture}[scale=0.4]
+\draw (-1,0.5) -- (0,0.5);
+\draw (-1,-0.5) -- (0,-0.5);
+\draw (-0.3,-1) .. controls (0.2,-0.5) and (0.2,0.5) .. (-0.3,1);
+\draw (0,-1) .. controls (0.5,-0.5) and (0.5,0.5) .. (0,1);
+\draw (0,1) .. controls (1.2,1) and (1.8,0.5) .. (2,0);
+\draw (2,0) .. controls (1.8,-0.5) and (1.2,-1) .. (0,-1);
+\draw (2,0) -- (3,0);
+\end{tikzpicture}
+
+% ---------------- XNOR ----------------
+\column{0.33\textwidth}
+\textbf{XNOR}\\
+$Y = \overline{A \oplus B}$
+
+\vspace{0.2cm}
+
+\begin{tabular}{|c|c|c|}
+\hline
+A & B & Y \\
+\hline
+0 & 0 & 1 \\
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{tikzpicture}[scale=0.4]
+\draw (-1,0.5) -- (0,0.5);
+\draw (-1,-0.5) -- (0,-0.5);
+\draw (-0.3,-1) .. controls (0.2,-0.5) and (0.2,0.5) .. (-0.3,1);
+\draw (0,-1) .. controls (0.5,-0.5) and (0.5,0.5) .. (0,1);
+\draw (0,1) .. controls (1.2,1) and (1.8,0.5) .. (2,0);
+\draw (2,0) .. controls (1.8,-0.5) and (1.2,-1) .. (0,-1);
+\draw (2.2,0) circle (0.2);
+\draw (2.4,0) -- (3.2,0);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Logic Gates}
+Use of Boolean algebra in circuit design.
+\begin{itemize}
+\item Boolean algebra helps us design and simplify circuits
+\item Simplified circuits save cost and power
+\end{itemize}
+\end{frame}
+
+\end{document}

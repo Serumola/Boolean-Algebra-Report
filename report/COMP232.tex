@@ -1,0 +1,683 @@
+\documentclass[11pt]{report}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{circuitikz}
+\usepackage[colorlinks=true, linkcolor=blue]{hyperref}
+
+
+
+\title{Boolean Algebra}
+\author{Kaone Kwarare \and
+Onneile Kgwatalala \and
+Keeitumetse Mahempe \and
+Winonah Monare \and
+Pako Serumola \and
+Kago Basinyi \and
+Thuto Siele \and
+Mooketsi Mooitseela }
+\date{\today}
+
+
+
+\begin{document}
+
+\begin{titlepage}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{biust logo.png}
+\vspace{1cm}
+\maketitle
+\end{figure}
+
+\end{titlepage}
+
+\tableofcontents
+
+\chapter{Introduction to Boolean Algebra}
+\section{Introduction}
+\subsection{Definition}
+Boolean algebra is a mathematical system that at its simplest form manipulates variables that possess only one of two possible values: 0 (false) and 1 (true)\cite{rosen}.
+
+The potential of this concept is maximized in:
+\begin{itemize}
+    \item Logic circuits \cite{morris}
+    \item Algorithms in computer science \cite{morris}
+    \item Data flow \cite{morris}
+\end{itemize}
+
+\subsection{Boolean Variables}
+A boolean variable is a variable that can only take 1 (true) or 0 (false). They are basic data types which are used to represent logical values \cite{rosen}.
+
+\section{Boolean Functions}
+A boolean function is simply an expression that is formed using two things: Boolean variables and logical operations (e.g., AND, NOT, OR), for example \cite{rosen}
+
+\[ F(X, Y) = X + Y \]
+
+\subsection{Truth Table}
+It is a table that shows all the possible truth values of a statement \cite{rosen}.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+X & Y & F(X,Y) \\
+\hline
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Evaluating Boolean Functions}
+Evaluating boolean functions is essentially about substituting specific values into a given function, applying logical operations and finally getting to an output (0 or 1) \cite{rosen}.
+
+There are two most common/efficient ways of evaluating a boolean function:
+\begin{itemize}
+    \item The truth table (as shown above) \cite{rosen}
+    \item Step-by-step evaluation \cite{rosen}
+\end{itemize}
+
+\subsubsection{Step-by-Step Evaluation}
+\textbf{Example:} For a function $F(X,Y,Z)=(X+Y)\cdot Z$, evaluate when $X=1,Y=0,Z=1$ \cite{rosen}
+
+\begin{enumerate}
+    \item \textbf{Step 1:} Substitute the given values into the boolean function:
+    \[ F = (1 + 0) \cdot 1 \]
+    
+    \item \textbf{Step 2:} Solve inside the brackets first (BODMAS applied):
+    \[ 1 + 0 = 1 \]
+    
+    \item \textbf{Step 3:} Finish the remaining part:
+    \[ 1 \cdot 1 = 1 \]
+    
+    \textbf{Therefore:} $F = 1$
+\end{enumerate}
+
+\subsection{Number of Boolean Functions}
+``How many different Boolean functions can exist for a given number of variables'' is the fundamental question that led to the concept of number of boolean functions~\cite{stone}.
+
+\subsubsection{Step-by-Step Procedure}
+\begin{enumerate}
+    \item \textbf{Count the number of input combinations}
+    
+    Since each variable has 2 possible values (1 or 0), then the formula for calculating the total input combinations for $n$ variables is~\cite{rosen}:
+    \[ 2^n \]
+    
+    \item \textbf{Total number of functions}
+    
+    To calculate the total number of combinations, we consider that since there are 2 choices for each row, and there are $2^n$ rows, then~\cite{rosen}:
+    \[ \text{number of boolean functions} = 2^{2^n} \]
+\end{enumerate}
+
+
+
+\chapter{Representing Boolean Functions}
+
+
+\section{Sum of Products (SOP)}
+The sum-of-products form expresses a Boolean function as a disjunction (OR) of conjunctions (AND) of literals, where a literal is a variable $x_i$ or its complement $\bar{x_i}$ \cite{rosen}. Each product term corresponds to an input combination where the function outputs 1.
+
+\textbf{Example:} $F(x,y) = 1$ when $(x,y) = (1,0)$ or $(0,1)$: 
+$$F(x,y) = x\bar{y} + \bar{x}y$$
+\begin{table}[h]
+\centering
+\caption{Truth Table for the Boolean Function $F(x,y) = x\bar{y} + \bar{x}y$}
+\begin{tabular}{c c c c c}
+$x$ & $y$ & $\bar{x}y$ & $x\bar{y}$ & $F(x,y)$ \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 & 1 \\
+1 & 0 & 0 & 1 & 1 \\
+1 & 1 & 0 & 0 & 0 \\
+\end{tabular}
+\end{table}
+\section{Product of Sums (POS)}
+The product-of-sums form is the dual: a conjunction (AND) of disjunctions (OR) of literals \cite{rosen}.
+
+\textbf{Example:} For the same $F$: 
+$$F(x,y) = (x + y)(\bar{x} + \bar{y})$$
+
+\section{Minterms and Maxterms}
+A \textbf{minterm} is a product of all $n$ literals that evaluates to 1 for exactly one input combination \cite{rosen}. A \textbf{maxterm} is a sum that evaluates to 0 for exactly one input.
+
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Type} & \textbf{Definition} & \textbf{3-Var Example (Input 101)} \\
+\midrule
+Minterm & AND for one row=1 & $x \bar{y} z$ \\
+Maxterm & OR for one row=0 & $(\bar{x} + y + \bar{z})$ \\
+\bottomrule
+\end{tabular}
+\caption{Minterms vs. Maxterms \cite{rosen}}
+\end{table}
+
+\textbf{Truth Table (Row 5: 101)}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+x & y & z & Binary \\
+\hline
+1 & 0 & 1 & \textbf{101} \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Minterm $m_5$} (product, =1 only at row 5):
+$$m_5 = x \bar{y} z$$
+
+\textbf{Maxterm $M_5$} (sum, =0 only at row 5):
+$$M_5 = (\bar{x} + y + \bar{z})$$
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Minterm $m_5$} & $x\bar{y}z$ \\
+\textbf{Maxterm $M_5$} & $(\bar{x} + y + \bar{z})$ \\
+\bottomrule
+\end{tabular}
+\caption{Row 101 Example \cite{rosen}}
+\end{table}
+
+\section{Canonical Forms}
+\textbf{Canonical SOP}: Sum of all minterms where $F=1$ \cite{rosen}.  
+\textbf{Example:} $F=1$ at inputs 00 and 11: $\bar{x}\bar{y} + xy$.
+
+\subsection{Canonical Forms Example}
+
+Consider the Boolean function $F(x,y,z)$ with truth table where $F=1$ at rows 1, 3, 5:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Row & x & y & z & F \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 1 & \textbf{1} \\
+2 & 0 & 1 & 0 & 0 \\
+3 & 0 & 1 & 1 & \textbf{1} \\
+4 & 1 & 0 & 0 & 0 \\
+5 & 1 & 0 & 1 & \textbf{1} \\
+6 & 1 & 1 & 0 & 0 \\
+7 & 1 & 1 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Canonical SOP (Sum of Minterms)}
+Sum all minterms where $F=1$: $F = \sum m(1,3,5)$
+
+\begin{align*}
+F(x,y,z) &= m_1 + m_3 + m_5 \\
+&= \bar{x}\bar{y}z + \bar{x}yz + x\bar{y}z
+\end{align*}
+
+\subsection*{Canonical POS (Product of Maxterms)}
+Product all maxterms where $F=0$: $F = \Pi M(0,2,4,6,7)$
+
+\begin{align*}
+F(x,y,z) &= M_0 \cdot M_2 \cdot M_4 \cdot M_6 \cdot M_7 \\
+&= (x + y + z)(\bar{x} + z + x)(\bar{x} + y + z)(\bar{x} + y + \bar{z})(x + \bar{y} + \bar{z})
+\end{align*}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Form} & \textbf{Expression} \\
+\midrule
+Canonical SOP & $\bar{x}\bar{y}z + \bar{x}yz + x\bar{y}z$ \\
+Canonical POS & $\Pi M(0,2,4,6,7)$ \\
+\bottomrule
+\end{tabular}
+\caption{Canonical Forms Summary~\cite{rosen}}
+\end{table}
+
+\section{Boolean Equivalence}
+Expressions are equivalent if they produce identical truth tables. Simplify using laws like:
+$$xy + x\bar{y} = x(y + \bar{y}) = x \cdot 1 = x$$
+
+
+\chapter{Logic Gates}
+\section*{Introduction}
+ 
+Electronic equipment and computer circuitry use Boolean algebra. These circuits can be thought of as a collection of $\{1,0\}$ with binary inputs and outputs. Boolean algebra is used in the construction of the several circuits that make up a computer \cite{rosen}.
+ 
+Logic gates, which carry out various Boolean operations, are the foundational parts of these circuits and are utilized to create circuits that carry out practical functions (such as alarm systems). In addition to defining logic gates and associated truth tables, this part will provide an overview of the use of Boolean algebra expressions in circuit design.
+ 
+
+\section{Definitions of Logic Gates}
+ 
+\begin{itemize}
+    \item \textbf{AND Gate:} This logical gate only outputs 1 when all inputs are 1. (It is associative)
+    \item \textbf{OR Gate:} Logical addition is represented by an output of 1 if at least one input is 1. (It is distributive)
+    \item \textbf{NOT Gate:} Reverses the input; if the input is 1, the output is 0, and vice versa.
+    \item \textbf{NAND Gate:} Produces AND's opposite. It is functionally complete.
+    \item \textbf{XOR Gate:} When inputs differ, it outputs 1. Utilized in adders and parity checks.
+    \item \textbf{XNOR Gate:} When inputs are identical, it outputs 1. Complement of XOR.
+\end{itemize}
+ 
+Boolean algebra offers a methodical approach to creating and streamlining logic circuits.
+ 
+
+\section{Logic Gates with Symbols and Truth Tables}
+ 
+\subsection{AND Gate}
+ 
+Boolean expression: $Y = A \cdot B$
+ 
+\begin{center}
+\begin{tabular}{cc|c}
+\toprule
+$A$ & $B$ & $Y$ \\
+\midrule
+0 & 0 & 0 \\
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[and port] (myand) {}
+    (myand.in 1) node[left] {$A$}
+    (myand.in 2) node[left] {$B$}
+    (myand.out) node[right] {$Y$};
+\end{circuitikz}
+\end{center}
+ 
+\subsection{OR Gate}
+ 
+Boolean expression: $Y = A + B$
+ 
+\begin{center}
+\begin{tabular}{cc|c}
+\toprule
+$A$ & $B$ & $Y$ \\
+\midrule
+0 & 0 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[or port] (myor) {}
+    (myor.in 1) node[left] {$A$}
+    (myor.in 2) node[left] {$B$}
+    (myor.out) node[right] {$Y$};
+\end{circuitikz}
+\end{center}
+ 
+\subsection{NOT Gate}
+ 
+Boolean expression: $Y = \overline{A}$
+ 
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+$A$ & $Y$ \\
+\midrule
+0 & 1 \\
+1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) node[not port] (mynot) {}
+    (mynot.in) node[left] {$A$}
+    (mynot.out) node[right] {$Y$};
+\end{circuitikz}
+\end{center}
+ 
+
+\section{Boolean Algebra Expressions in Regards to Circuit Design}
+ 
+Boolean algebra provides a systematic way to design and simplify logic circuits:
+ 
+\begin{enumerate}
+    \item \textbf{Derive the Boolean Expression:} Begin with the truth table.
+    \item \textbf{Simplify the Expression:} Use Boolean laws (such as distributive, associative, and De Morgan's theorem) to simplify the expression.
+    \item \textbf{Draw the Gates:} Translate the simplified expression into a circuit diagram.
+\end{enumerate}
+
+
+\section{Circuit Design Using Boolean Algebra Expressions Examples}
+ 
+\subsection{Example 1: Alarm System}
+ 
+When door ($A$) AND window ($B$) are triggered, OR when motion detector ($C$) is triggered, alarm ($Y$) sounds.
+ 
+\[
+Y = (A \cdot B) + C
+\]
+ 
+\begin{center}
+\begin{circuitikz}
+  \draw
+    (0,1) node[and port] (myand) {}
+      (myand.in 1) node[left] {$A$}
+      (myand.in 2) node[left] {$B$}
+    (2,0) node[or port] (myor) {}
+      (myand.out) -- (myor.in 1)
+      (myor.in 2) node[left] {$C$}
+      (myor.out) node[right] {$Y$};
+\end{circuitikz}
+\end{center}
+ 
+\subsection{Example 2: Majority Circuit}
+ 
+If at least two of the three inputs ($A$), ($B$), and ($C$) are 1, the output is 1.
+ 
+\[
+Y = (A \cdot B) + (A \cdot C) + (B \cdot C)
+\]
+ 
+\begin{center}
+\begin{circuitikz}[scale=0.9, transform shape]
+  % AND gates
+  \draw (0, 4) node[and port] (and1) {}
+    (and1.in 1) node[left] {$A$}
+    (and1.in 2) node[left] {$B$};
+ 
+  \draw (0, 2) node[and port] (and2) {}
+    (and2.in 1) node[left] {$A$}
+    (and2.in 2) node[left] {$C$};
+ 
+  \draw (0, 0) node[and port] (and3) {}
+    (and3.in 1) node[left] {$B$}
+    (and3.in 2) node[left] {$C$};
+ 
+  % OR gate combining all three
+  \draw (3, 2) node[or port, number inputs=3] (myor) {}
+    (and1.out) -- (myor.in 1)
+    (and2.out) -- (myor.in 2)
+    (and3.out) -- (myor.in 3)
+    (myor.out) node[right] {$Y$};
+\end{circuitikz}
+\end{center}
+ 
+\subsection{Example 3: Half Adder}
+ 
+Two binary digits ($A$) and ($B$) are added by a half adder. It generates a carry ($C$) and a sum ($S$).
+ 
+\[
+S = A \oplus B \qquad C = A \cdot B
+\]
+ 
+\begin{center}
+\begin{circuitikz}
+  % XOR for Sum
+  \draw (0,1.5) node[xor port] (myxor) {}
+    (myxor.in 1) node[left] {$A$}
+    (myxor.in 2) node[left] {$B$}
+    (myxor.out) node[right] {$S$};
+ 
+  % AND for Carry
+  \draw (0,0) node[and port] (myand) {}
+    (myand.in 1) node[left] {$A$}
+    (myand.in 2) node[left] {$B$}
+    (myand.out) node[right] {$C$};
+\end{circuitikz}
+\end{center}
+\chapter{Minimization Of Circuits}
+
+\section{Introduction}
+ 
+When designing digital circuits, the number of logic gates AND, OR, NOT and how they connect largely determine how complex and costly a circuit ends up being \cite{rosen}. A bloated Boolean expression means more gates, which in turn means more power draw, more space on the board, and slower operation. That link between math and physical hardware is exactly why circuit minimization matters so much in real design work \cite{mano}.
+ 
+Put simply, circuit minimization is about trimming a Boolean expression down to something equivalent but leaner fewer operations, fewer gates \cite{rosen}. The payoff goes well beyond cleaner math. In actual engineering, cutting even one gate can mean lower manufacturing costs and better performance\cite{mano}. It's the kind of thing that sounds small until you're working with a chip that has millions of them.
+ 
+
+\section{Mathematical Foundation of Boolean Functions}
+ 
+A Boolean function of $n$ variables is a function:
+\[
+f : \{0,1\}^n \rightarrow \{0,1\}
+\]
+ 
+Each Boolean function takes every possible combination of inputs and maps it to either 0 or 1. From a truth table, any Boolean function can be written in canonical Sum-of-Products (SOP) or Product-of-Sums (POS) form, built from minterms or maxterms, respectively \cite{rosen}.
+ 
+The goal of minimization, then, is to find an expression that behaves identically same truth table but uses fewer literals or product terms to get there \cite{mano}.
+ 
+
+\section{Simplifying Boolean Expressions}
+ 
+The most direct approach to minimizing a Boolean expression is working through it algebraically applying Boolean algebra laws to combine and cancel terms until a simpler form is reached \cite{rosen}. It takes some careful step-by-step work, but going through the process manually helps build a real feel for how these expressions behave \cite{mano}.
+ 
+\subsection{Example: Algebraic Simplification}
+ 
+Consider the expression:
+\[
+F = A'B'C + A'BC + AB'C'
+\]
+ 
+Using algebraic manipulation:
+ 
+\textbf{Step 1:} Factor $A'C$ from the first two terms:
+\[
+F = A'C(B' + B) + AB'C'
+\]
+ 
+\textbf{Step 2:} Since $B' + B = 1$ (Complement law):
+\[
+F = A'C + AB'C'
+\]
+ 
+The result is noticeably simpler fewer terms, fewer literals. Algebraic manipulation works well, but things get tricky fast once you move to four or more variables \cite{geeks}. That's where a more systematic approach becomes useful \cite{mano}.
+ 
+% -------------------------------------------------------
+\section{Boolean Algebra Laws}
+ 
+The laws listed below are the backbone of algebraic simplification \cite{rosen}. They are also what we rely on to formally verify that a minimized expression still does the same thing as the original \cite{mano}.
+ 
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lll}
+\toprule
+\textbf{Law} & \textbf{AND Form} & \textbf{OR Form} \\
+\midrule
+Identity        & $x \cdot 1 = x$                   & $x + 0 = x$ \\
+Null (Domination) & $x \cdot 0 = 0$                 & $x + 1 = 1$ \\
+Idempotent      & $x \cdot x = x$                   & $x + x = x$ \\
+Complement      & $x \cdot x' = 0$                  & $x + x' = 1$ \\
+Commutative     & $x \cdot y = y \cdot x$            & $x + y = y + x$ \\
+Associative     & $x \cdot (y \cdot z) = (x \cdot y) \cdot z$ & $x + (y + z) = (x + y) + z$ \\
+Distributive    & $x + (y \cdot z) = (x+y)(x+z)$   & $x(y + z) = xy + xz$ \\
+Absorption      & $x \cdot (x + y) = x$             & $x + (x \cdot y) = x$ \\
+De Morgan's     & $(x \cdot y)' = x' + y'$          & $(x + y)' = x' \cdot y'$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+
+\section{Karnaugh Maps (K-Maps)}
+ 
+For expressions with up to four variables, the Karnaugh map (K-map) offers a more visual way to approach minimization \cite{mano}. Maurice Karnaugh introduced the technique in 1953, essentially turning an algebraic problem into one of spotting patterns on a grid \cite{iit}. The map is laid out so that neighbouring cells differ by exactly one variable, following Gray code ordering \cite{georgia}. That property is what makes it possible to spot and eliminate variables that cancel each other out \cite{rosen}.
+ 
+\subsection*{Rules for Simplification with K-Maps}
+ 
+\begin{itemize}
+    \item \textbf{Grouping:} Form groups of 1s that are powers of two (1, 2, 4, 8, 16\ldots) \cite{rosen}
+    \item \textbf{Group Size:} Groups should be as large as possible to eliminate the most variables \cite{mano}.
+    \item \textbf{Coverage:} Every 1 in the map must be included in at least one group \cite{georgia}.
+    \item \textbf{Overlap:} Groups may overlap to allow for larger groupings \cite{iit}.
+    \item \textbf{Wrap-Around:} The map is toroidal, the top and bottom rows, and the left and right columns, are adjacent and can be grouped \cite{georgia}.
+\end{itemize}
+ 
+\subsection{Example 1: Three-Variable K-Map}
+ 
+Minimize the Boolean function: $F(A, B, C) = \sum m(0, 1, 4, 5)$
+ 
+\textbf{Step 1: Construct the K-map}
+ 
+For three variables $A$, $B$, and $C$, the map has $2^2 = 4$ columns (for $AB$) and 2 rows (for $C$). Place 1s in cells corresponding to minterms 0, 1, 4, and 5.
+ 
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c|c|c}
+    & \multicolumn{4}{c}{$AB$} \\
+$C$ & 00 & 01 & 11 & 10 \\
+\hline
+0   & 1  & 0  & 0  & 1  \\
+1   & 1  & 0  & 0  & 1  \\
+\end{tabular}
+\end{center}
+ 
+\textbf{Step 2: Identify Groups}
+ 
+There is one group of four 1s covering the first and last columns that's $m_0, m_1, m_4$, and $m_5$. It wraps around horizontally \cite{georgia}. Because $A$ and $C$ each appear in both complemented and uncomplemented form within the group, they cancel out, leaving just $B'$ \cite{rosen}.
+ 
+\textbf{Step 3: Write the Simplified Expression}
+\[
+\boxed{F = B'}
+\]
+ 
+It is a good illustration of why K-maps are so useful what started as four terms collapses down to a single literal.
+ 
+\subsection{Example 2: Four-Variable K-Map with Don't Cares}
+ 
+Minimize the Boolean function: $F(A, B, C, D) = \sum m(1, 3, 6, 7) + d(4, 9, 11)$
+ 
+Don't cares ($d$) are conditions that never occur in the intended operation of the circuit. They can be treated as either 0 or 1 to create larger groups, providing additional flexibility for minimization \cite{mano}.
+ 
+\textbf{Step 1: Construct the K-map}
+ 
+Place 1s for minterms (1, 3, 6, 7) and $\times$ for don't cares (4, 9, 11).
+ 
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|c|c|c|c}
+    & \multicolumn{4}{c}{$AB$} \\
+$CD$ & 00 & 01 & 11 & 10 \\
+\hline
+00   & 0  & $\times$ & 0  & 0  \\
+01   & 1  & 0  & $\times$ & 0  \\
+11   & 1  & 0  & $\times$ & 1  \\
+10   & 0  & 0  & 0  & 1  \\
+\end{tabular}
+\end{center}
+ 
+\textbf{Step 2: Identify Groups}
+ 
+\begin{itemize}
+    \item \textbf{Group 1:} A quad of 1s and $\times$s covering cells $m_1, m_3, m_9, m_{11}$. This group uses don't cares $m_9$ and $m_{11}$ to form a larger group. Simplifies to $B'D$.
+    \item \textbf{Group 2:} A pair covering $m_6$ and $m_7$. Simplifies to $A'BC$.
+\end{itemize}
+ 
+\textbf{Step 3: Write the Simplified Expression}
+\[
+\boxed{F = B'D + A'BC}
+\]
+ 
+\subsection{Why Grouping Works}
+ 
+When two adjacent cells are grouped, their minterms differ in exactly one variable \cite{rosen}. That variable appears once complemented and once uncomplemented in the algebraic expression. By the complement law, that variable drops out entirely. The bigger the group, the more variables get eliminated  and the fewer literals end up in the final expression \cite{mano}.
+ 
+
+\section{Circuit Optimization}
+ 
+All of this simplification work ultimately serves one purpose: building a circuit with as few gates as possible \cite{mano}. A minimized SOP expression maps directly onto an AND OR network, and every product term or literal cut means one fewer AND gate or one fewer input going into the OR gate \cite{rosen}.
+ 
+Reducing the gate count leads directly to:
+\begin{itemize}
+    \item Lower power consumption
+    \item Less physical space on the board
+    \item Reduced manufacturing cost
+    \item Faster signal propagation
+\end{itemize}
+ 
+
+\section{Reducing the Number of Gates: A Practical Example}
+ 
+A concrete example helps show just how much difference minimization can make.
+ 
+\textbf{Problem:} A dice game circuit needs to output a Win signal ($W = 1$) whenever the two dice total 7 or 11 \cite{caltech}. The sum is fed in as a 4-bit binary number $D_3D_2D_1D_0$.
+ 
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Roll} & \textbf{Binary ($D_3$--$D_0$)} & \textbf{Win ($W$)} \\
+\midrule
+7  & 0111 & 1 \\
+11 & 1011 & 1 \\
+All others & \ldots & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+The unsimplified SOP expression for the ``Win'' function:
+\[
+W = D_3'D_2'D_1D_0 + D_3D_2'D_1D_0
+\]
+ 
+Using a 4-variable K-map, these two minterms can be grouped together \cite{caltech}. The pair simplifies to:
+\[
+W = D_1 D_0 (D_2'D_3' + D_3D_2')
+\]
+ 
+Which further simplifies using XOR/XNOR relationships \cite{geeks}:
+\[
+\boxed{W = D_1 D_0 \cdot (D_2 \oplus D_3)' \quad \text{or equivalently} \quad W = D_1 D_0 \cdot (D_2 \odot D_3)}
+\]
+ 
+\subsection*{Comparison of Circuit Complexity}
+ 
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Circuit} & \textbf{AND Gates} & \textbf{OR Gates} & \textbf{XOR/XNOR Gates} & \textbf{Total Gate Inputs} \\
+\midrule
+Original  & 2 (4-input) & 1 (2-input) & 0          & 10 \\
+Optimized & 1 (2-input) & 0           & 1 (2-input)& 4  \\
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+This reduction saves components, power consumption, and physical space on the integrated circuit.
+
+\chapter{Conclusion}
+\section{Applications and Conclusion}
+ 
+Circuit minimization is not merely an academic exercise. Fewer components, lower power draw, less space on the chip the savings add up quickly across multiple domains:
+ 
+\begin{description}
+    \item[Computer Architecture] Modern processors contain billions of transistors. Minimization techniques are essential in designing Arithmetic Logic Units (ALUs), control units, and cache memory controllers to maximize performance while minimizing power consumption \cite{mano}.
+ 
+    \item[Embedded Systems] Smartphones, medical implants, and automotive controllers live under tight power and size budgets. Leaner circuits mean longer battery life and smaller form factors \cite{geeks}.
+ 
+    \item[FPGA Programming] FPGAs only have so many logic resources to work with. Good minimization means more functionality can be packed into the same device, or a smaller, cheaper device can be used \cite{georgia}.
+ 
+    \item[VLSI Design] In Very Large Scale Integration, every gate cut is a win: lower manufacturing cost, less heat generated, faster signal propagation \cite{mano}.
+\end{description}
+ 
+\subsection*{Conclusion}
+ 
+Rosen's treatment of circuit minimization in \textit{Discrete Mathematics and Its Applications} shows how Boolean algebra connects directly to real engineering problems. Whether working through a simple expression by hand or plotting a four-variable K-map, the underlying goal is always the same: find the leanest equivalent expression that still does the job.
+ 
+That simplification pays off in circuits that are more efficient, more reliable, and cheaper to produce \cite{mano}. The tools covered in this report  from Boolean algebra laws to K-maps are genuinely useful for anyone working in digital logic \cite{rosen}. More broadly, they show how discrete mathematics is not just abstract theory; it is the groundwork that modern computing is built on \cite{rosen}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
